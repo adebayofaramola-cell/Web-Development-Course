@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #123c3a;
+            color: #fff4df;
+        }
+
+        .wrapper {
+            width: min(90%, 520px);
+            padding: 42px 24px;
+            text-align: center;
+            border: 3px solid #d8b79a;
+            border-radius: 28px;
+            background: #4b2e20;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        h1 {
+            margin-bottom: 24px;
+            color: #8ce6d8;
+            font-size: clamp(2rem, 8vw, 3.25rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        #display {
+            margin-bottom: 28px;
+            font-family: "Courier New", monospace;
+            font-size: clamp(3rem, 12vw, 5.5rem);
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 18px rgba(140, 230, 216, 0.55);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            min-width: 120px;
+            padding: 14px 18px;
+            border: 2px solid #8ce6d8;
+            border-radius: 12px;
+            background: #178b82;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            background: #2bb3a7;
+            transform: translateY(-2px);
+        }
+
+        #button-stop {
+            border-color: #efc9a9;
+            background: #7a4a32;
+        }
+
+        #button-stop:hover {
+            background: #99613f;
+        }
+
+        #button-restart {
+            border-color: #d8b79a;
+            background: #352018;
+        }
+
+        #button-restart:hover {
+            background: #503527;
+        }
+
+        @media (max-width: 420px) {
+            .wrapper {
+                padding: 32px 14px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="wrapper">
+        <h1>Stopwatch</h1>
+        <div id="display">
+            <span id="minutes">00</span>:<span id="seconds">00</span>:<span id="milliseconds">00</span>
+        </div>
+
+        <div class="controls">
+            <button id="button-start" type="button">Start</button>
+            <button id="button-stop" type="button">Stop</button>
+            <button id="button-restart" type="button">Restart</button>
+        </div>
+    </main>
+
+    <script>
+        let minutes = 0;
+        let seconds = 0;
+        let milliseconds = 0;
+        let interval = null;
+
+        const appendMinutes = document.getElementById("minutes");
+        const appendSeconds = document.getElementById("seconds");
+        const appendMilliseconds = document.getElementById("milliseconds");
+
+        document.getElementById("button-start").addEventListener("click", function () {
+            if (interval !== null) {
+                return;
+            }
+
+            interval = setInterval(function () {
+                milliseconds++;
+
+                if (milliseconds > 99) {
+                    milliseconds = 0;
+                    seconds++;
+                }
+
+                if (seconds > 59) {
+                    seconds = 0;
+                    minutes++;
+                }
+
+                appendMinutes.textContent = String(minutes).padStart(2, "0");
+                appendSeconds.textContent = String(seconds).padStart(2, "0");
+                appendMilliseconds.textContent = String(milliseconds).padStart(2, "0");
+            }, 10);
+        });
+
+        document.getElementById("button-stop").addEventListener("click", function () {
+            clearInterval(interval);
+            interval = null;
+        });
+
+        document.getElementById("button-restart").addEventListener("click", function () {
+            clearInterval(interval);
+            interval = null;
+            minutes = 0;
+            seconds = 0;
+            milliseconds = 0;
+            appendMinutes.textContent = "00";
+            appendSeconds.textContent = "00";
+            appendMilliseconds.textContent = "00";
+        });
+    </script>
+</body>
+
+</html>
