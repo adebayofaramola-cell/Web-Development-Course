@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perimeter Calculator</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+        }
+
+        .calculator {
+            width: min(480px, 100%);
+            padding: 30px;
+            box-sizing: border-box;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.18);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #1e40af;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 6px;
+            font-weight: bold;
+        }
+
+        select,
+        input,
+        button {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        select,
+        input {
+            border: 2px solid #dbe3ef;
+        }
+
+        #inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            margin-top: 18px;
+            border: 0;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        #result {
+            min-height: 25px;
+            margin: 18px 0 0;
+            padding: 14px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1e40af;
+            font-size: 19px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @media (max-width: 420px) {
+            #inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="calculator">
+        <h1>Perimeter Calculator</h1>
+
+        <label for="shape">Choose a shape</label>
+        <select id="shape">
+            <option value="square">Square</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="triangle">Triangle</option>
+            <option value="circle">Circle</option>
+            <option value="polygon">Regular Polygon</option>
+        </select>
+
+        <div id="inputs"></div>
+        <button id="calculate" type="button">Calculate Perimeter</button>
+        <p id="result">Enter the measurements</p>
+    </main>
+
+    <script>
+        const shape = document.getElementById("shape");
+        const inputsContainer = document.getElementById("inputs");
+        const result = document.getElementById("result");
+
+        const fields = {
+            square: ["Side length"],
+            rectangle: ["Length", "Width"],
+            triangle: ["Side 1", "Side 2", "Side 3"],
+            circle: ["Radius"],
+            polygon: ["Side length", "Number of sides"]
+        };
+
+        function createInputs() {
+            inputsContainer.innerHTML = "";
+
+            fields[shape.value].forEach((name, index) => {
+                const wrapper = document.createElement("div");
+
+                const label = document.createElement("label");
+                label.htmlFor = `value${index}`;
+                label.textContent = name;
+
+                const input = document.createElement("input");
+                input.type = "number";
+                input.id = `value${index}`;
+                input.min = "0";
+                input.step = "any";
+                input.placeholder = "Enter value";
+
+                wrapper.append(label, input);
+                inputsContainer.appendChild(wrapper);
+            });
+
+            result.textContent = "Enter the measurements";
+        }
+
+        function calculatePerimeter() {
+            const values = [...inputsContainer.querySelectorAll("input")]
+                .map(input => Number(input.value));
+
+            if (values.some(value => value <= 0 || Number.isNaN(value))) {
+                result.textContent = "Please enter positive values.";
+                return;
+            }
+
+            let perimeter;
+
+            switch (shape.value) {
+                case "square":
+                    perimeter = 4 * values[0];
+                    break;
+                case "rectangle":
+                    perimeter = 2 * (values[0] + values[1]);
+                    break;
+                case "triangle":
+                    perimeter = values[0] + values[1] + values[2];
+                    break;
+                case "circle":
+                    perimeter = 2 * Math.PI * values[0];
+                    break;
+                case "polygon":
+                    perimeter = values[0] * values[1];
+                    break;
+            }
+
+            result.textContent = `Perimeter: ${perimeter.toFixed(2)} units`;
+        }
+
+        shape.addEventListener("change", createInputs);
+        document.getElementById("calculate").addEventListener("click", calculatePerimeter);
+
+        createInputs();
+    </script>
+</body>
+
+</html>

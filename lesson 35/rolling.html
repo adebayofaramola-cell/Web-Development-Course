@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rolling Die</title>
+    <title>Shape Perimeter Calculator</title>
     <style>
         :root {
-            --purple: #7c3aed;
-            --purple-dark: #5b21b6;
-            --cream: #fff9ec;
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --background: #eef4ff;
         }
 
         * {
@@ -21,163 +21,204 @@
             margin: 0;
             display: grid;
             place-items: center;
-            overflow: hidden;
+            padding: 20px;
             font-family: Arial, Helvetica, sans-serif;
-            color: #28213d;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.85) 0 7%, transparent 8%),
-                radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.55) 0 8%, transparent 9%),
-                linear-gradient(135deg, #f8b4d9, #b9a7ff 55%, #86d4ff);
+            color: #172033;
+            background: linear-gradient(135deg, #dbeafe, var(--background), #ede9fe);
         }
 
-        .game-card {
-            width: min(440px, calc(100vw - 32px));
-            padding: 38px 28px 32px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            border-radius: 32px;
-            background: rgba(255, 249, 236, 0.82);
-            box-shadow: 0 24px 60px rgba(91, 33, 182, 0.22);
-            backdrop-filter: blur(12px);
+        .calculator {
+            width: min(520px, 100%);
+            padding: 32px;
+            border: 1px solid #ffffff;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 18px 45px rgba(37, 99, 235, 0.16);
         }
 
         h1 {
-            margin: 0 0 6px;
-            font-size: clamp(28px, 7vw, 42px);
-            color: var(--purple-dark);
+            margin: 0 0 8px;
+            color: var(--primary-dark);
+            text-align: center;
         }
 
-        .hint {
-            margin: 0 0 22px;
-            color: #75698a;
-            font-size: 16px;
+        .subtitle {
+            margin: 0 0 24px;
+            color: #64748b;
+            text-align: center;
         }
 
-        #dice {
-            width: 220px;
-            height: 220px;
-            margin: 0 auto;
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: 700;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 2px solid #dbe3f0;
+            border-radius: 10px;
+            font: inherit;
+            background: #ffffff;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        #inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 800;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        #result {
+            min-height: 56px;
+            margin: 20px 0 0;
             display: grid;
             place-items: center;
-            border: 0;
-            border-radius: 46px;
-            background: var(--cream);
-            color: var(--purple);
-            box-shadow:
-                0 18px 32px rgba(91, 33, 182, 0.22),
-                inset 0 -8px 0 rgba(124, 58, 237, 0.08);
-            cursor: pointer;
-            font-family: Georgia, "Times New Roman", serif;
-            font-size: 184px;
-            line-height: 1;
-            transition: transform 160ms ease, box-shadow 160ms ease;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: var(--primary-dark);
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
         }
 
-        #dice:hover {
-            transform: translateY(-4px) rotate(-2deg);
-            box-shadow:
-                0 24px 38px rgba(91, 33, 182, 0.28),
-                inset 0 -8px 0 rgba(124, 58, 237, 0.08);
-        }
-
-        #dice:active {
-            transform: translateY(2px) scale(0.97);
-        }
-
-        #dice:focus-visible {
-            outline: 4px solid #ffffff;
-            outline-offset: 5px;
-        }
-
-        #dice.rolling {
-            animation: wobble 120ms ease-in-out infinite alternate;
-        }
-
-        .status {
-            min-height: 24px;
-            margin: 18px 0 0;
-            font-weight: 700;
-            color: var(--purple-dark);
-        }
-
-        @keyframes wobble {
-            from {
-                transform: rotate(-4deg) scale(1.02);
+        @media (max-width: 420px) {
+            .calculator {
+                padding: 24px 18px;
             }
 
-            to {
-                transform: rotate(4deg) scale(0.98);
-            }
-        }
-
-        @media (max-height: 520px) {
-            #dice {
-                width: 170px;
-                height: 170px;
-                font-size: 140px;
-            }
-
-            .game-card {
-                padding-block: 20px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #dice.rolling {
-                animation: none;
-            }
-
-            #dice {
-                transition: none;
+            #inputs {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 
 <body>
-    <main class="game-card">
-        <h1>Rolling Dice</h1>
-        <p class="hint">Tap the dice to roll or stop</p>
+    <main class="calculator">
+        <h1>Perimeter Calculator</h1>
+        <p class="subtitle">Choose a shape and enter its measurements.</p>
 
-        <button id="dice" type="button" aria-label="Roll the dice" aria-pressed="false">&#9861;</button>
-        <p id="status" class="status">Ready to roll!</p>
+        <label for="shape">Shape</label>
+        <select id="shape">
+            <option value="square">Square</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="triangle">Triangle</option>
+            <option value="circle">Circle</option>
+            <option value="polygon">Regular Polygon</option>
+        </select>
+
+        <div id="inputs"></div>
+        <button id="calculate" type="button">Calculate Perimeter</button>
+        <p id="result">Select a shape to begin</p>
     </main>
 
     <script>
-        const dice = document.getElementById("dice");
-        const status = document.getElementById("status");
-        const faces = ['&#9856;', '&#9857;', '&#9858;', '&#9859;', '&#9860;', '&#9861;'];
+        const shape = document.getElementById("shape");
+        const inputs = document.getElementById("inputs");
+        const result = document.getElementById("result");
 
-        let rolling = false;
-        let rollTimer = null;
+        const shapeFields = {
+            square: ["Side length"],
+            rectangle: ["Length", "Width"],
+            triangle: ["Side 1", "Side 2", "Side 3"],
+            circle: ["Radius"],
+            polygon: ["Side length", "Number of sides"]
+        };
 
-        function change() {
-            const random = Math.floor(Math.random() * faces.length);
-            dice.innerHTML = faces[random];
+        function showInputs() {
+            inputs.innerHTML = "";
+
+            shapeFields[shape.value].forEach((label, index) => {
+                const field = document.createElement("div");
+                field.className = "field";
+
+                const inputLabel = document.createElement("label");
+                inputLabel.htmlFor = `value${index}`;
+                inputLabel.textContent = label;
+
+                const input = document.createElement("input");
+                input.type = "number";
+                input.id = `value${index}`;
+                input.min = "0";
+                input.step = "any";
+                input.placeholder = "Enter value";
+
+                field.append(inputLabel, input);
+                inputs.appendChild(field);
+            });
+
+            result.textContent = "Enter the measurements";
         }
 
-        function stopStart() {
-            rolling = !rolling;
+        function getValues() {
+            return [...inputs.querySelectorAll("input")].map(input => Number(input.value));
+        }
 
-            if (rolling) {
-                dice.classList.add("rolling");
-                dice.setAttribute("aria-pressed", "true");
-                dice.setAttribute("aria-label", "Stop the dice");
-                status.textContent = "Rolling...";
-                rollTimer = setInterval(change, 100);
-            } else {
-                clearInterval(rollTimer);
-                change();
-                dice.classList.remove("rolling");
-                dice.setAttribute("aria-pressed", "false");
-                dice.setAttribute("aria-label", "Roll the dice");
-                status.textContent = "Nice roll!";
+        function calculatePerimeter() {
+            const values = getValues();
+
+            if (values.some(value => value <= 0 || Number.isNaN(value))) {
+                result.textContent = "Please enter positive values.";
+                return;
             }
+
+            let perimeter;
+
+            switch (shape.value) {
+                case "square":
+                    perimeter = 4 * values[0];
+                    break;
+                case "rectangle":
+                    perimeter = 2 * (values[0] + values[1]);
+                    break;
+                case "triangle":
+                    perimeter = values[0] + values[1] + values[2];
+                    break;
+                case "circle":
+                    perimeter = 2 * Math.PI * values[0];
+                    break;
+                case "polygon":
+                    perimeter = values[0] * values[1];
+                    break;
+            }
+
+            result.textContent = `Perimeter: ${perimeter.toFixed(2)} units`;
         }
 
-        dice.addEventListener("click", stopStart);
+        shape.addEventListener("change", showInputs);
+        document.getElementById("calculate").addEventListener("click", calculatePerimeter);
+
+        showInputs();
     </script>
 </body>
 
