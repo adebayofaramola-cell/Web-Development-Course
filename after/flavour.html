@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flavour House | Restaurant</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="nav" class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Flavour House</a>
+
+            <button class="navbar-toggler" data-toggle="collapse" data-target="#links" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="links">
+                <ul class="navbar-nav ml-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#specials">Specials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- Hero Section -->
+        <header id="home">
+            <div class="container pt-5">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-7 mb-5">
+                        <p id="greeting" class="label">
+                            WELCOME TO FLAVOUR HOUSE
+                        </p>
+
+                        <h1 class="mb-4">
+                            Delicious food,
+                            <span class="hl">unforgettable moments.</span>
+                        </h1>
+
+                        <p class="lead mb-4">
+                            Enjoy freshly prepared meals made with love.
+                            From delicious burgers to tasty pasta,
+                            we have something for everyone.
+                        </p>
+
+                        <a class="btn btn-primary mr-2 mb-2" href="#menu">
+                            Explore Our Menu
+                        </a>
+
+                        <a class="btn btn-outline-primary mb-2" href="#contact">
+                            Book a Table
+                        </a>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <img src="images/restaurant.png" class="img-fluid" alt="Delicious restaurant food">
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section id="about" class="py-5">
+            <div class="container text-center">
+                <p class="label">OUR STORY</p>
+
+                <h2>Welcome to Flavour House</h2>
+
+                <p class="mt-3">
+                    We believe great food brings people together.
+                    Our restaurant serves fresh, delicious meals
+                    prepared using quality ingredients.
+                    Whether you're having lunch with friends
+                    or dinner with family, we make every meal special.
+                </p>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-5">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <p class="label">WHAT WE SERVE</p>
+                    <h2>Our Popular Menu</h2>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/burger.jpg" class="card-img-top" alt="Cheese burger">
+                            <div class="card-body text-center">
+                                <h5>Classic Burger</h5>
+                                <p>Juicy burger with cheese, lettuce and fresh tomatoes.</p>
+                                <h5>$12.99</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/pizza.jpg" class="card-img-top" alt="Fresh pizza">
+                            <div class="card-body text-center">
+                                <h5>Italian Pizza</h5>
+                                <p>Freshly baked pizza with cheese and delicious toppings.</p>
+                                <h5>$15.99</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <img src="images/pasta.jpg" class="card-img-top" alt="Creamy pasta">
+                            <div class="card-body text-center">
+                                <h5>Creamy Pasta</h5>
+                                <p>Rich and creamy pasta made with fresh ingredients.</p>
+                                <h5>$13.99</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Specials Section -->
+        <section id="specials" class="py-5 text-center">
+            <div class="container">
+                <p class="label">SPECIAL OFFER</p>
+
+                <h2>Make Your Day Delicious!</h2>
+
+                <p class="lead mt-3">
+                    Enjoy our chef's special meals made fresh every day.
+                </p>
+
+                <a href="#menu" class="btn btn-primary mt-3">
+                    View Our Menu
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-5">
+            <div class="container text-center">
+                <p class="label">GET IN TOUCH</p>
+
+                <h2>Visit Our Restaurant</h2>
+
+                <p class="mt-3">
+                    Have questions or want to reserve a table?
+                    We would love to hear from you!
+                </p>
+
+                <p><strong>Email:</strong> hello@flavourhouse.com</p>
+                <p><strong>Phone:</strong> 123-456-7890</p>
+                <p><strong>Address:</strong> Your Restaurant Address</p>
+
+                <a href="mailto:hello@flavourhouse.com" class="btn btn-primary">
+                    Contact Us
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        &copy; <span id="year"></span> Flavour House.
+        All Rights Reserved.
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
