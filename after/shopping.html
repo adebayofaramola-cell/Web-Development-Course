@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #e1ecf6;
+            padding: 30px 15px;
+            color: #31435f;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(40, 46, 112, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #2563eb;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #566376;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #cfcbe1;
+            border-radius: 8px;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        #itemInput {
+            flex: 1;
+        }
+
+        #quantityInput {
+            width: 85px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #223b6f;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #1b2b5a;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .filters button {
+            background: #e2e8f0;
+        }
+
+        .filters button.active {
+            background: #39435b;
+            color: rgb(70, 200, 211);
+        }
+
+        #shoppingList {
+            list-style: none;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 5px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .item-name {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .item.completed .item-name {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .quantity {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background: #fef3c7;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .clear-btn {
+            background: #dc2626;
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 450px) {
+            .container {
+                padding: 18px;
+            }
+
+            .input-group {
+                flex-wrap: wrap;
+            }
+
+            #itemInput {
+                width: 100%;
+                flex-basis: 100%;
+            }
+
+            .item {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🛒 My Shopping List</h1>
+        <p class="subtitle">Organize your shopping with ease!</p>
+
+        <div class="input-group">
+            <input type="text" id="itemInput" placeholder="Enter shopping item...">
+
+            <input type="number" id="quantityInput" value="1" min="1" placeholder="Qty">
+
+            <button class="add-btn" onclick="addItem()">
+                + Add
+            </button>
+        </div>
+
+        <div class="filters">
+            <button class="active" onclick="setFilter('all', this)">
+                All
+            </button>
+
+            <button onclick="setFilter('active', this)">
+                Pending
+            </button>
+
+            <button onclick="setFilter('completed', this)">
+                Purchased
+            </button>
+        </div>
+
+        <ul id="shoppingList"></ul>
+
+        <div class="summary">
+            <span id="totalItems">Total: 0</span>
+            <span id="completedItems">Purchased: 0</span>
+        </div>
+
+        <button class="clear-btn" onclick="clearCompleted()">
+            Clear Purchased Items
+        </button>
+
+    </div>
+
+    <script>
+        let items = JSON.parse(
+            localStorage.getItem("shoppingItems") || "[]"
+        );
+
+        let currentFilter = "all";
+
+        function saveItems() {
+            localStorage.setItem(
+                "shoppingItems",
+                JSON.stringify(items)
+            );
+        }
+
+        function addItem() {
+            const input = document.getElementById("itemInput");
+            const quantityInput = document.getElementById("quantityInput");
+
+            const name = input.value.trim();
+            const quantity = Number(quantityInput.value);
+
+            if (!name) {
+                alert("Please enter an item.");
+                return;
+            }
+
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                alert("Please enter a valid quantity.");
+                return;
+            }
+
+            items.push({
+                id: Date.now() + Math.random(),
+                name: name,
+                quantity: quantity,
+                completed: false
+            });
+
+            input.value = "";
+            quantityInput.value = 1;
+
+            saveItems();
+            renderItems();
+            input.focus();
+        }
+
+        function renderItems() {
+            const list = document.getElementById("shoppingList");
+            list.innerHTML = "";
+
+            const filteredItems = items.filter(item => {
+                if (currentFilter === "active") {
+                    return !item.completed;
+                }
+
+                if (currentFilter === "completed") {
+                    return item.completed;
+                }
+
+                return true;
+            });
+
+            if (filteredItems.length === 0) {
+                list.innerHTML =
+                    '<li class="empty">No shopping items found.</li>';
+            }
+
+            filteredItems.forEach(item => {
+                const li = document.createElement("li");
+                li.className = "item";
+
+                if (item.completed) {
+                    li.classList.add("completed");
+                }
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = item.completed;
+                checkbox.setAttribute(
+                    "aria-label",
+                    "Mark " + item.name + " as purchased"
+                );
+
+                checkbox.addEventListener("change", () => {
+                    toggleItem(item.id);
+                });
+
+                const name = document.createElement("span");
+                name.className = "item-name";
+                name.textContent = item.name;
+
+                const quantity = document.createElement("span");
+                quantity.className = "quantity";
+                quantity.textContent = "Qty: " + item.quantity;
+
+                const actions = document.createElement("div");
+                actions.className = "item-actions";
+
+                const editButton = document.createElement("button");
+                editButton.className = "edit-btn";
+                editButton.textContent = "Edit";
+                editButton.addEventListener("click", () => {
+                    editItem(item.id);
+                });
+
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "delete-btn";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", () => {
+                    deleteItem(item.id);
+                });
+
+                actions.append(editButton, deleteButton);
+
+                li.append(checkbox, name, quantity, actions);
+                list.appendChild(li);
+            });
+
+            document.getElementById("totalItems").textContent =
+                "Total: " + items.length;
+
+            document.getElementById("completedItems").textContent =
+                "Purchased: " +
+                items.filter(item => item.completed).length;
+        }
+
+        function toggleItem(id) {
+            items = items.map(item =>
+                item.id === id
+                    ? { ...item, completed: !item.completed }
+                    : item
+            );
+
+            saveItems();
+            renderItems();
+        }
+
+        function editItem(id) {
+            const item = items.find(item => item.id === id);
+
+            const newName = prompt("Edit item name:", item.name);
+
+            if (newName === null || !newName.trim()) {
+                return;
+            }
+
+            const newQuantity = prompt(
+                "Enter quantity:",
+                item.quantity
+            );
+
+            if (newQuantity === null) return;
+
+            const quantity = Number(newQuantity);
+
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                alert("Please enter a valid quantity.");
+                return;
+            }
+
+            item.name = newName.trim();
+            item.quantity = quantity;
+
+            saveItems();
+            renderItems();
+        }
+
+        function deleteItem(id) {
+            if (!confirm("Delete this shopping item?")) return;
+
+            items = items.filter(item => item.id !== id);
+
+            saveItems();
+            renderItems();
+        }
+
+        function clearCompleted() {
+            if (!items.some(item => item.completed)) {
+                alert("There are no purchased items to clear.");
+                return;
+            }
+
+            if (!confirm("Remove all purchased items?")) return;
+
+            items = items.filter(item => !item.completed);
+
+            saveItems();
+            renderItems();
+        }
+
+        function setFilter(filter, button) {
+            currentFilter = filter;
+
+            document.querySelectorAll(".filters button")
+                .forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            renderItems();
+        }
+
+        // Add items by pressing Enter
+        document.getElementById("itemInput")
+            .addEventListener("keydown", event => {
+                if (event.key === "Enter") {
+                    addItem();
+                }
+            });
+
+        // Load saved shopping list
+        renderItems();
+    </script>
+
+</body>
+
+</html>
