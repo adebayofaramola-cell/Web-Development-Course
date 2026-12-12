@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Colour Changer</title>
+    <style>
+        body {
+            background-color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.5s;
+            padding-top: 150px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: grey;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Colour Changer!</h1>
+    <p>Click the button to change the screen colour.</p>
+
+    <button onclick="changeColour()">Change Colour</button>
+
+    <script>
+        function changeColour() {
+            const colours = [
+                "red",
+                "blue",
+                "green",
+                "yellow",
+                "purple",
+                "orange",
+                "pink",
+                "cyan",
+                "black",
+                "white"
+            ];
+
+            const randomColour =
+                colours[Math.floor(Math.random() * colours.length)];
+
+            document.body.style.backgroundColor = randomColour;
+        }
+    </script>
+
+</body>
+
+</html>
