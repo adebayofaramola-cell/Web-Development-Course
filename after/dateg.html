@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Date</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 20px;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            color: #67536b;
+            background:
+                radial-gradient(circle at 15% 20%, #ffffff 0 8px, transparent 9px),
+                radial-gradient(circle at 85% 75%, #ffffff 0 10px, transparent 11px),
+                linear-gradient(135deg, #ffd8e8, #ddd6fe, #bae6fd);
+            background-size: 80px 80px, 110px 110px, cover;
+        }
+
+        .date-box {
+            position: relative;
+            width: min(420px, 100%);
+            padding: 40px 28px 32px;
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 38px;
+            text-align: center;
+            background: rgba(255, 249, 252, 0.92);
+            box-shadow: 0 20px 0 rgba(190, 150, 190, 0.12),
+                0 25px 45px rgba(121, 91, 145, 0.18);
+        }
+
+        .date-box::before,
+        .date-box::after {
+            content: "";
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #ffd166;
+            box-shadow: 0 5px 12px rgba(213, 155, 61, 0.18);
+        }
+
+        .date-box::before {
+            top: -18px;
+            left: 28px;
+        }
+
+        .date-box::after {
+            right: 28px;
+            bottom: -18px;
+            background: #f9a8d4;
+        }
+
+        .icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 14px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #fff2a8;
+            box-shadow: inset 0 -8px 0 rgba(239, 179, 75, 0.12);
+            font-size: 46px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #9d5da8;
+            font-size: clamp(27px, 8vw, 38px);
+        }
+
+        #weekday {
+            margin: 0 0 12px;
+            color: #df78a5;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        #date {
+            margin: 0;
+            padding: 18px 12px;
+            border-radius: 20px;
+            background: #f3efff;
+            color: #7450a0;
+            font-size: clamp(24px, 7vw, 34px);
+            font-weight: bold;
+            box-shadow: inset 0 -4px 0 rgba(116, 80, 160, 0.08);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-7px) rotate(3deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .icon {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="date-box">
+        <div class="icon" aria-hidden="true">🌸</div>
+        <h1>Today's Date</h1>
+        <p id="weekday"></p>
+        <p id="date"></p>
+    </main>
+
+    <script>
+        const today = new Date();
+
+        const day = today.getDate();
+        const month = today.toLocaleString("en-US", { month: "long" });
+        const year = today.getFullYear();
+        const weekday = today.toLocaleString("en-US", { weekday: "long" });
+
+        document.getElementById("weekday").textContent = `Happy ${weekday}!`;
+        document.getElementById("date").textContent = `${day} ${month} ${year}`;
+    </script>
+</body>
+
+</html>
