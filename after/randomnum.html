@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Spinner</title>
+
+    <style>
+        body {
+            background: #15152b;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        h1 {
+            color: #00e5ff;
+            font-size: 36px;
+        }
+
+        #number {
+            font-size: 100px;
+            font-weight: bold;
+            margin: 40px;
+            color: #ffcc00;
+        }
+
+        .spinning {
+            animation: spin 0.5s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        button {
+            background: #00e5ff;
+            color: #15152b;
+            border: none;
+            padding: 18px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffcc00;
+        }
+
+        #result {
+            font-size: 25px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎲 RANDOM NUMBER</h1>
+    <p>Click the button to generate a random number!</p>
+
+    <div id="number">?</div>
+
+    <button onclick="generateNumber()">SPIN / CLICK</button>
+
+    <div id="result">Ready?</div>
+
+    <script>
+        let spinning = false;
+
+        function generateNumber() {
+            if (spinning) return;
+
+            spinning = true;
+
+            const numberDisplay = document.getElementById("number");
+            const result = document.getElementById("result");
+
+            numberDisplay.classList.add("spinning");
+            result.textContent = "🎰 Spinning...";
+
+            let count = 0;
+            const interval = setInterval(() => {
+                let random = Math.floor(Math.random() * 100) + 1;
+                numberDisplay.textContent = random;
+
+                count++;
+
+                if (count >= 15) {
+                    clearInterval(interval);
+
+                    let finalNumber = Math.floor(Math.random() * 100) + 1;
+                    numberDisplay.textContent = finalNumber;
+
+                    numberDisplay.classList.remove("spinning");
+
+                    if (finalNumber % 2 === 1) {
+                        result.textContent = "🛑 ODD NUMBER! STOP!";
+                        result.style.color = "#ff4444";
+                    } else {
+                        result.textContent = "🔄 EVEN NUMBER! SPIN AGAIN!";
+                        result.style.color = "#00e5ff";
+                    }
+
+                    spinning = false;
+                }
+            }, 100);
+        }
+    </script>
+
+</body>
+
+</html>
